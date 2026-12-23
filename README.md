@@ -1,0 +1,41 @@
+# Clave
+
+A personal custom frontend for the [T3 Code](https://github.com/pingdotgg/t3code) desktop app, built on [refurnish](https://github.com/maria-rcks/refurnish) by [maria-rcks](https://github.com/maria-rcks).
+
+Unofficial. Not affiliated with, endorsed by or maintained by T3 Tools, Inc. or maria-rcks.
+
+## What it adds to refurnish
+
+- A tok/s meter next to the model picker, with a small live chart.
+- An accent-colored edge around the composer.
+- A fixed time column in the sidebar, so provider logos line up.
+
+Everything else is refurnish (build `9ca7bd53383`).
+
+## Install
+
+Built for T3 Code desktop Nightly `0.1.18-nightly.*`. Other versions may not work.
+
+1. Clone this repository.
+2. In T3 Code, choose **View → Use Custom Frontend… → Browse…** and pick the `app` folder.
+3. Choose **Trust and Use** only if you trust the source: a custom frontend has full desktop access, including conversations and commands.
+
+**View → Restore Bundled Frontend** switches back.
+
+To show provider logos in the sidebar, add **Agents** to the thread row in Settings → Appearance.
+
+## About the tok/s figure
+
+It is an approximation. Output tokens are the provider's count, minus an estimate of tool arguments, divided by turn time without tools. When a provider reports no count, tokens are estimated from text and the figure is marked `~`. The idea of one pooled, decayed rate comes from the meter in [oh-my-pi](https://github.com/can1357/oh-my-pi).
+
+## What is in the repository
+
+`app/` holds the compiled bundle. refurnish's source is not published, so the changes are direct patches: `app/clave-*.js`, one line in `app/assets/ChatView-Ch_5kLXp.js`, and a `<style>` block and script tag in `app/index.html`. refurnish updates do not apply automatically.
+
+## Credits
+
+- **T3 Code** by T3 Tools Inc., MIT. See [LICENSE](LICENSE).
+- **refurnish** by maria-rcks: a modified version of T3 Code's web interface.
+- Libraries and fonts: [THIRD-PARTY.md](THIRD-PARTY.md), `app/third-party-licenses.json` and `app/pierre-icons-LICENSE.txt`.
+
+T3 Code and the T3 logo are trademarks of T3 Tools, Inc.

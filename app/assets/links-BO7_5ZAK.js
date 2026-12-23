@@ -1,0 +1,2 @@
+import{LG as e}from"./ownerWindow-DruCya4V.js";var t=new Set([`http:`,`https:`,`mailto:`]);function n(n){let r=e(n);return r&&t.has(r.protocol)?r.href:void 0}export{n as t};
+//# sourceMappingURL=links-BO7_5ZAK.js.map

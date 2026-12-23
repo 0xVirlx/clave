@@ -1,0 +1,2 @@
+import{i as e}from"./rolldown-runtime-9C0vUP4u.js";import{TG as t,uK as n}from"./ownerWindow-DruCya4V.js";var r=t(),i=e(n(),1),a=`/classic.svg`;function o(e){let t=(0,r.c)(2),n;return t[0]===e.className?n=t[1]:(n=(0,i.jsx)(`img`,{src:a,alt:``,className:e.className}),t[0]=e.className,t[1]=n),n}export{o as t};
+//# sourceMappingURL=T3AppIcon-BQoxEsJJ.js.map

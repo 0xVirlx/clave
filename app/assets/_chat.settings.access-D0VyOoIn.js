@@ -1,0 +1,2 @@
+import{i as e}from"./rolldown-runtime-9C0vUP4u.js";import{TG as t,uK as n}from"./ownerWindow-DruCya4V.js";import{t as r}from"./ConnectionsSettings-DUqnwcWX.js";var i=t(),a=e(n());function o(){let e=(0,i.c)(1),t;return e[0]===Symbol.for(`react.memo_cache_sentinel`)?(t=(0,a.jsx)(r,{view:`access`}),e[0]=t):t=e[0],t}export{o as component};
+//# sourceMappingURL=_chat.settings.access-D0VyOoIn.js.map
