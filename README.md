@@ -1,3 +1,15 @@
+<p align="center">
+  <img src="docs/hero.png" alt="Clave: a dark T3 Code thread with a violet edge around the composer and a tok/s meter beside the model picker" width="100%">
+</p>
+
+<p align="center">
+  <img alt="T3 Code desktop Nightly 0.1.18" src="https://img.shields.io/badge/T3%20Code-Nightly%200.1.18-a78bfa?style=flat-square">
+  <img alt="Built on refurnish" src="https://img.shields.io/badge/built%20on-refurnish-7c3aed?style=flat-square">
+  <img alt="MIT license" src="https://img.shields.io/badge/license-MIT-4c1d95?style=flat-square">
+</p>
+
+<p align="center"><sub>Mockup: refurnish's demo screenshot with Clave's additions drawn on top.</sub></p>
+
 # Clave
 
 A personal custom frontend for the [T3 Code](https://github.com/pingdotgg/t3code) desktop app, built on [refurnish](https://github.com/maria-rcks/refurnish) by [maria-rcks](https://github.com/maria-rcks).
@@ -11,6 +23,18 @@ Unofficial. Not affiliated with, endorsed by or maintained by T3 Tools, Inc. or 
 - A fixed time column in the sidebar, so provider logos line up.
 
 Everything else is refurnish (build `9ca7bd53383`).
+
+## Screenshots
+
+**The meter in real use**, next to the model picker:
+
+![The composer with a small violet bar chart reading 129 tok/s beside Sonnet 5.6, Low and Full access](docs/composer.png)
+
+**From refurnish**, the base Clave keeps: threads grouped by what needs you, and limits in a card beside the chat. Screenshots by maria-rcks.
+
+![refurnish: two views of the details card with session, weekly and context limits](docs/refurnish-details.webp)
+
+![refurnish in dark mode](docs/refurnish-app-dark.webp)
 
 ## Install
 
