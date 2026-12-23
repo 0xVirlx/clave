@@ -21,6 +21,7 @@ Unofficial. Not affiliated with, endorsed by or maintained by T3 Tools, Inc. or 
 - A tok/s meter next to the model picker, with a small live chart.
 - An accent-colored edge around the composer.
 - A fixed time column in custom sidebar rows.
+- Threads without a project read "No project" instead of "Idle".
 
 Everything else is refurnish (build `9ca7bd53383`).
 
@@ -56,7 +57,7 @@ It is an approximation. Output tokens are the provider's count, minus an estimat
 
 ## What is in the repository
 
-`app/` holds the compiled bundle. refurnish's source is not published, so the changes are direct patches: `app/clave-*.js`, one line in `app/assets/ChatView-Ch_5kLXp.js`, and a `<style>` block and script tag in `app/index.html`. refurnish updates do not apply automatically.
+`app/` holds the compiled bundle. refurnish's source is not published, so the changes are direct patches: `app/clave-*.js`, one line in `app/assets/ChatView-Ch_5kLXp.js`, two fallbacks in `app/assets/main-gkDmiIhw.js`, and a `<style>` block and script tag in `app/index.html`. refurnish updates do not apply automatically.
 
 ## Credits
 
