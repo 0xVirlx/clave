@@ -1,0 +1,9 @@
+[Unit]
+Description=Clave live tok/s helper
+
+[Service]
+ExecStart=/usr/bin/env python3 %h/Projects/clave/sidecar/clave_tokens.py
+Restart=on-failure
+
+[Install]
+WantedBy=default.target

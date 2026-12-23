@@ -56,6 +56,16 @@ The sidebar uses refurnish's stock two-line rows. Arranging the thread row yours
 
 It is an approximation. While a reply streams it is estimated from the text on screen (marked `~`); once it finishes, output tokens are the provider's count, minus an estimate of tool arguments, divided by turn time without tools. When a provider reports no count, tokens are estimated from text and the figure is marked `~`. The idea of one pooled, decayed rate comes from the meter in [oh-my-pi](https://github.com/can1357/oh-my-pi).
 
+### Optional: live figure while the model thinks
+
+T3 Code saves streaming reasoning but does not send it to the interface. `sidecar/clave_tokens.py` reads T3's database read-only and serves only a character count on `127.0.0.1:47733`, which lets the meter keep moving. It needs Python 3; on Linux:
+
+```sh
+systemctl --user enable --now "$PWD/sidecar/clave-tokens.service"
+```
+
+The service file expects the clone at `~/Projects/clave`. Without it the meter works from what is on screen. Remove it with `systemctl --user disable --now clave-tokens`.
+
 ## What is in the repository
 
 `app/` holds the compiled bundle. refurnish's source is not published, so the changes are direct patches: `app/clave-*.js`, one line in `app/assets/ChatView-Ch_5kLXp.js`, two fallbacks in `app/assets/main-gkDmiIhw.js`, and a `<style>` block and script tag in `app/index.html`. refurnish updates do not apply automatically.
