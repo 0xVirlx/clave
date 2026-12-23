@@ -8,7 +8,7 @@
   <img alt="MIT license" src="https://img.shields.io/badge/license-MIT-4c1d95?style=flat-square">
 </p>
 
-<p align="center"><sub>Mockup: refurnish's demo screenshot with Clave's additions drawn on top.</sub></p>
+<p align="center"><sub>Real screenshots of Clave running on a throwaway project with made-up data.</sub></p>
 
 # Clave
 
@@ -26,15 +26,17 @@ Everything else is refurnish (build `9ca7bd53383`).
 
 ## Screenshots
 
-**The meter in real use**, next to the model picker:
+**The composer**, with the meter beside the model picker:
 
-![The composer with a small violet bar chart reading 129 tok/s beside Sonnet 5.6, Low and Full access](docs/composer.png)
+![The composer with a violet edge and a tok/s meter beside Sonnet 5.6, Medium and Full access](docs/composer.png)
 
-**From refurnish**, the base Clave keeps: threads grouped by what needs you, and limits in a card beside the chat. Screenshots by maria-rcks.
+**The sidebar**, with what each thread is waiting for:
 
-![refurnish: two views of the details card with session, weekly and context limits](docs/refurnish-details.webp)
+<img src="docs/sidebar.png" alt="Sidebar grouped into Needs you, Idle and Working" width="360">
 
-![refurnish in dark mode](docs/refurnish-app-dark.webp)
+**A finished reply**:
+
+![A thread with a reply, a table and the details card](docs/app-done.png)
 
 ## Install
 
