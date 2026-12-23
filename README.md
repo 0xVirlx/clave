@@ -54,7 +54,7 @@ The sidebar uses refurnish's stock two-line rows. Arranging the thread row yours
 
 ## About the tok/s figure
 
-It is an approximation. While a reply streams it is estimated from the text on screen (marked `~`); Output tokens are the provider's count, minus an estimate of tool arguments, divided by turn time without tools. When a provider reports no count, tokens are estimated from text and the figure is marked `~`. The idea of one pooled, decayed rate comes from the meter in [oh-my-pi](https://github.com/can1357/oh-my-pi).
+It is an approximation. While a reply streams it is estimated from the text on screen (marked `~`); once it finishes, output tokens are the provider's count, minus an estimate of tool arguments, divided by turn time without tools. When a provider reports no count, tokens are estimated from text and the figure is marked `~`. The idea of one pooled, decayed rate comes from the meter in [oh-my-pi](https://github.com/can1357/oh-my-pi).
 
 ## What is in the repository
 
