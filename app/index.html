@@ -404,10 +404,19 @@
     <script type="module" crossorigin src="/assets/index-BVU3dfRf.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/preload-helper-CnU0GjjZ.js">
   <style id="clave-style">
-  /* Accent edge around the composer, so it stands apart from the conversation. */
-  [data-chat-composer-surface="true"] {
-    outline: 1px solid color-mix(in srgb, var(--app-theme-accent, #a78bfa) 60%, transparent);
-    outline-offset: -1px;
+  /* Accent edge around the composer, drawn above its panels so none of them covers it. */
+  [data-chat-composer-surface="true"]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 40;
+    border: 1px solid color-mix(in srgb, var(--app-theme-accent, #a78bfa) 60%, transparent);
+    border-radius: inherit;
+    pointer-events: none;
+  }
+  /* The Nightly sidebar artwork is clipped to the title area and reads as a stray box. */
+  .sidebar-stage-backdrop {
+    display: none;
   }
   /* Fixed time column in the sidebar, so the provider logos line up. */
   [data-thread-item] span.text-xs.tabular-nums[class*="shrink-[0.01]"] {
