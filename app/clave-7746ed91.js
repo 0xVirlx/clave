@@ -67,6 +67,42 @@
     return tokens > 0 && active >= 1000 ? { tokens, ms: active, estimated: !(reported > 0) } : null;
   }
 
+  // While a reply streams, its text is only on screen: the turn data holds it back.
+  let typed = { node: null, length: 0, at: 0, parts: [] };
+
+  function streaming() {
+    const node = [...document.querySelectorAll(".chat-markdown")].at(-1);
+    const now = Date.now();
+    const length = node?.textContent.length ?? 0;
+    if (node !== typed.node) typed = { node, length, at: 0, parts: [] };
+    else if (length > typed.length) {
+      const gap = now - typed.at;
+      if (gap < 4000) typed.parts.push({ tokens: (length - typed.length) / 4, ms: gap });
+      typed.length = length;
+      typed.at = now;
+      while (typed.parts.reduce((total, part) => total + part.ms, 0) > 8000 && typed.parts.length > 1)
+        typed.parts.shift();
+    }
+    const ms = typed.parts.reduce((total, part) => total + part.ms, 0);
+    if (now - typed.at > 4000 || ms < 800) return null;
+    return (typed.parts.reduce((total, part) => total + part.tokens, 0) / ms) * 1000;
+  }
+
+  // Between tool calls a running turn reports each request's own output tokens.
+  let requests = { turn: null, at: null, samples: [] };
+
+  function request(turn, items) {
+    const at = ms(turn.tokenUsage?.updatedAt);
+    if (turn.id !== requests.turn) requests = { turn: turn.id, at: null, samples: [] };
+    if (!(at > 0) || at === requests.at) return;
+    const tokens = turn.tokenUsage.outputTokens;
+    if (requests.at !== null && tokens > 0) {
+      const active = at - requests.at - toolMs(items, turn, requests.at, at);
+      if (active >= 1000) requests.samples.push({ tokens, ms: active });
+    }
+    requests.at = at;
+  }
+
   function pooled(samples) {
     const tokens = HALF_LIVES.map(() => 0);
     const time = HALF_LIVES.map(() => 0);
@@ -82,34 +118,42 @@
     return (sum(tokens) / sum(time)) * 1000;
   }
 
+  function show(value, guess, key, every) {
+    rate = value;
+    estimated = guess;
+    peak = Math.max(peak, value);
+    const now = Date.now();
+    if (key !== turnId || (every && now - readAt > every)) {
+      turnId = key;
+      readAt = now;
+      history = [...history.slice(1), value];
+    }
+  }
+
   function measure(turns, items) {
     const samples = [];
+    let running = null;
     const ordered = [...(turns ?? [])].sort((left, right) => ms(left.startedAt) - ms(right.startedAt));
     for (const turn of ordered) {
-      if (turn.status === "completed" && turn.completedAt != null) {
-        let each = cache.get(turn.id);
-        if (!each) {
-          each = sample(turn, items, ms(turn.completedAt));
-          if (each) cache.set(turn.id, each);
-        }
-        if (each) samples.push({ ...each, id: turn.id });
-      } else if (turn.status === "running") {
-        // Live, from the text written so far; the finished turn corrects it.
-        const each = sample({ ...turn, turnTokenUsage: undefined }, items, Date.now());
-        if (each && each.tokens >= 50) samples.push({ ...each, id: turn.id });
+      if (turn.status === "running") running = turn;
+      if (turn.status !== "completed" || turn.completedAt == null) continue;
+      let each = cache.get(turn.id);
+      if (!each) {
+        each = sample(turn, items, ms(turn.completedAt));
+        if (each) cache.set(turn.id, each);
       }
+      if (each) samples.push({ ...each, id: turn.id });
     }
-    const latest = samples.at(-1);
-    if (!latest) return;
-    rate = pooled(samples);
-    estimated = latest.estimated;
-    peak = Math.max(peak, rate);
-    const now = Date.now();
-    if (latest.id !== turnId || (latest.estimated && now - readAt > 1000)) {
-      turnId = latest.id;
-      readAt = now;
-      history = [...history.slice(1), rate];
+    const live = streaming();
+    if (running) {
+      request(running, items);
+      if (live !== null) return show(live, true, `${running.id}:live`, 1000);
+      if (requests.samples.length)
+        return show(pooled([...samples, ...requests.samples]), true, `${running.id}:${requests.at}`);
     }
+    if (samples.length) return show(pooled(samples), samples.at(-1).estimated, samples.at(-1).id);
+    // Nothing measured in this thread yet: never carry another thread's figure.
+    if (turns?.length) rate = null;
   }
 
   function label(node, value, title) {
