@@ -20,7 +20,7 @@ Unofficial. Not affiliated with, endorsed by or maintained by T3 Tools, Inc. or 
 
 - A tok/s meter next to the model picker, with a small live chart.
 - An accent-colored edge around the composer.
-- A fixed time column in the sidebar, so provider logos line up.
+- A fixed time column in custom sidebar rows.
 
 Everything else is refurnish (build `9ca7bd53383`).
 
@@ -46,7 +46,7 @@ Built for T3 Code desktop Nightly `0.1.18-nightly.*`. Other versions may not wor
 
 **View → Restore Bundled Frontend** switches back.
 
-To show provider logos in the sidebar, add **Agents** to the thread row in Settings → Appearance.
+The sidebar uses refurnish's stock two-line rows. Arranging the thread row yourself in Settings → Appearance replaces that design.
 
 ## About the tok/s figure
 
