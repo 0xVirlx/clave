@@ -61,6 +61,12 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def do_OPTIONS(self):
+        self.send_response(204)
+        self.send_header("Access-Control-Allow-Origin", self.headers.get("Origin") or "null")
+        self.send_header("Access-Control-Allow-Private-Network", "true")
+        self.end_headers()
+
     def log_message(self, *_):
         pass
 

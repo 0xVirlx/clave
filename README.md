@@ -20,6 +20,7 @@ Unofficial. Not affiliated with, endorsed by or maintained by T3 Tools, Inc. or 
 
 - A tok/s meter next to the model picker, with a small live chart.
 - An accent-colored edge around the composer.
+- The provider's logo at the end of each sidebar row.
 - A fixed time column in custom sidebar rows.
 - Threads without a project read "No project", with its icon, instead of "Idle".
 - The Nightly sidebar artwork is hidden.

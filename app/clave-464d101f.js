@@ -93,7 +93,9 @@
   let saved = { thread: null, turn: null, chars: 0, at: 0, parts: [] };
 
   async function poll() {
-    const thread = location.pathname.split("/").filter(Boolean).at(-1);
+    // The desktop app routes in the hash (#/env/thread); a browser routes in the path.
+    const route = location.hash.startsWith("#/") ? location.hash.slice(1) : location.pathname;
+    const thread = decodeURIComponent(route.split("?")[0].split("/").filter(Boolean).at(-1) ?? "");
     try {
       if (!thread) return;
       const data = await (await fetch(`http://127.0.0.1:47733/${thread}`)).json();
